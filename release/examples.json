@@ -1,0 +1,74 @@
+[
+  {
+    "name_en": "Reading order",
+    "name_tr": "Okuma sırası",
+    "text": "Bu ay sayaç 4572,750 gösteriyor. Geçen ay 4510,250 idi.",
+    "translation": "The meter reads 4,572.750 this month. Last month it was 4,510.250.",
+    "command": "F21",
+    "expected": "WH=62500",
+    "math_en": "4,572.750 − 4,510.250 = 62.500 kWh",
+    "math_tr": "4572,750 − 4510,250 = 62,500 kWh",
+    "why_en": "The last reading comes first in the note. Start at the second number and finish at the first. The meter shows a running total, so the difference tells us what was used.",
+    "why_tr": "Notta önce güncel değer yazıyor. Başlangıç için ikinci, bitiş için ilk sayıyı alıyoruz. Sayaç birikimli toplamı gösterdiği için dönemin tüketimini bu iki değerin farkı veriyor."
+  },
+  {
+    "name_en": "A drop",
+    "name_tr": "Düşüş",
+    "text": "Geçen ay 9987,500 okudum. Bugün sayaç 12,250 gösteriyor.",
+    "translation": "Last month I read 9,987.500. Today the meter shows 12.250.",
+    "command": "F12",
+    "expected": "KONTROL=AZALMA",
+    "math_en": "12.250 − 9,987.500 < 0",
+    "math_tr": "12,250 − 9987,500 < 0",
+    "why_en": "The reading fell. A rollover is possible, but the note gives no evidence for it. Taking an absolute difference would invent 9,975.250 kWh of consumption. Send it for review.",
+    "why_tr": "Endeks düşmüş. Sayaç devir yapmış olabilir, ancak kayıtta bunu doğrulayan bir bilgi yok. Mutlak fark alırsak 9975,250 kWh tüketim uydururuz. Bu kaydı bir kişi incelemeli."
+  },
+  {
+    "name_en": "One rollover",
+    "name_tr": "Tek devir",
+    "text": "Geçen ay 9987,500 okudum. Bugün sayaç 12,250 gösteriyor. Sayaç 10000 sınırında bir kez sıfırlandı.",
+    "translation": "Last month I read 9,987.500. Today the meter shows 12.250. It rolled over once at 10,000.",
+    "command": "R12",
+    "expected": "WH=24750",
+    "math_en": "(10,000 − 9,987.500) + 12.250 = 24.750 kWh",
+    "math_tr": "(10000 − 9987,500) + 12,250 = 24,750 kWh",
+    "why_en": "One extra sentence changes the decision. The meter advanced 12.500 kWh before the reset and another 12.250 afterwards. We can now account for both parts.",
+    "why_tr": "Eklenen tek cümle kararı değiştiriyor. Sayaç sıfırlanana kadar 12,500 kWh, ardından 12,250 kWh ilerlemiş. Artık her iki kısmı da hesaplayabiliyoruz."
+  },
+  {
+    "name_en": "A correction",
+    "name_tr": "Düzeltme",
+    "text": "Ay başında 2180,250 okundu. Kapanışa 2290,250 yazıldı. Son değer iptal edildi ve 2280,750 onaylandı.",
+    "translation": "The opening reading was 2,180.250. The closing entry of 2,290.250 was cancelled and replaced by an approved reading of 2,280.750.",
+    "command": "C13",
+    "expected": "WH=100500",
+    "math_en": "2,280.750 − 2,180.250 = 100.500 kWh",
+    "math_tr": "2280,750 − 2180,250 = 100,500 kWh",
+    "why_en": "The second value was withdrawn. Using it would add 9.5 kWh to the result. C13 pairs the opening reading with the approved third number.",
+    "why_tr": "İkinci sayı iptal edilmiş. Onu kullanmak tüketimi 9,5 kWh fazla gösterirdi. C13, ilk okumayı üçüncü sıradaki onaylı değerle eşleştiriyor."
+  },
+  {
+    "name_en": "A conflict",
+    "name_tr": "Çelişki",
+    "text": "Ay başında 2180,250 okundu. Kapanışa bir görevli 2290,250, diğeri 2290,750 yazdı. İki kayıt da eşit yetkili.",
+    "translation": "The meter started at 2,180.250. Two equally authoritative records give 2,290.250 and 2,290.750 as the closing reading.",
+    "command": "CELISKI",
+    "expected": "KONTROL=CELISKI",
+    "math_en": "110.000 or 110.500 kWh?",
+    "math_tr": "110,000 mi, 110,500 kWh mi?",
+    "why_en": "Two values could be right. A third number alone does not tell us which one to trust. The difference is small, but the note gives us no way to choose.",
+    "why_tr": "İki kapanış değeri de doğru olabilir. Üçüncü sayının varlığı tek başına düzeltme anlamına gelmiyor. Aradaki fark küçük olsa bile hangisini seçmemiz gerektiğini bilmiyoruz."
+  },
+  {
+    "name_en": "Missing data",
+    "name_tr": "Eksik bilgi",
+    "text": "Başlangıçta 3410,125 görünüyor. Kapanış fotoğrafı okunamıyor.",
+    "translation": "The opening photo shows 3,410.125. The closing photo is unreadable.",
+    "command": "EKSIK",
+    "expected": "KONTROL=EKSIK",
+    "math_en": "Closing reading unknown",
+    "math_tr": "Son endeks bilinmiyor",
+    "why_en": "A missing reading tells us nothing about the amount consumed. Recording zero would make a claim the note cannot support.",
+    "why_tr": "Son değer eksikken ne kadar enerji kullanıldığını bilemeyiz. Sıfır yazmak, hiç tüketim olmadığı anlamına gelirdi."
+  }
+]

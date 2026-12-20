@@ -1,0 +1,148 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "data_revision": "415b4de5c9e31319f6f2052c38775d1b94295927",
+  "split": {
+    "test": {
+      "n": 2000,
+      "sha256": "7fdc8207e86b6a1dcc97e854237cb324c6cc96369f07ceefee5fa3c6f45ab6fa"
+    },
+    "stress": {
+      "n": 800,
+      "sha256": "70d03cce0a8ef26fd48465535f6e9ae4358ba8956b228b9a5af6d9fab45cd2f5"
+    }
+  },
+  "primary": "test exact match of nf4",
+  "preselected_comparison": "nf4 minus bf16 on the same test records",
+  "rule_sha256": "8b5fd0a49d3fc3ca7365abb3e1bc51214b518647adcb56b132df833799ec847c",
+  "versions": {
+    "torch": "2.9.1",
+    "transformers": "5.5.4",
+    "gradio": "6.13.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "seed": 42,
+  "generation": {
+    "batch_size": 32,
+    "max_new_tokens": 12,
+    "do_sample": false
+  },
+  "locked_evaluation_sha256": "37000d98831bab7da6d3b7875c45125592ec8055c7aad0b67fe3c378f7943a6d",
+  "variants": {
+    "base": {
+      "precision": "bf16",
+      "weights_sha256": null,
+      "eval_seconds": 32.47194297803799,
+      "output_sha256": "702ccb99f3bd67187ed8ca2af67c575d32aac13298fa5bc87e670a517ab7030e"
+    },
+    "bf16": {
+      "precision": "bf16",
+      "weights_sha256": "d46411600a71f5d01aa5763088adf24a6082b4e73eb7d426ca1cc006c1f54091",
+      "eval_seconds": 22.416541915968992,
+      "output_sha256": "98f60802088da4463f325450e298e9df9716837f5deba044af47b7b2aa006fae"
+    },
+    "nf4": {
+      "precision": "nf4",
+      "weights_sha256": "77b796e582fd95ac68e6ddbd16dec21ac85b905ab93969c3023661e73146eb84",
+      "eval_seconds": 30.0088671509875,
+      "output_sha256": "a0963ef53f47ad7ab0deea27ea5d79935d8427ac08e8c466ecaaac3c0c9ca11d"
+    },
+    "chosen": {
+      "precision": "nf4",
+      "weights_sha256": "468daba72de8139f223e4f4f5effe01bfe7e5ea4ed7a8ffcc7db6875101bbebd",
+      "eval_seconds": 31.12209450599039,
+      "output_sha256": "b9756f7cf602260b46f1c0a109a33d25925b41aa2c518ab9f76b496627625f64"
+    },
+    "dpo": {
+      "precision": "nf4",
+      "weights_sha256": "5b20e2a4cefb7f34a1f454c7bacf4234d27f541b33a5df3019660580f50fabd6",
+      "eval_seconds": 30.495032391976565,
+      "output_sha256": "bc92f23a49b4be5d6e7e146f5c9a29081b873b2d99109a4343f16d07b30c24ff"
+    },
+    "grpo": {
+      "precision": "nf4",
+      "weights_sha256": "d5cdff6a35a289a16d9147afc80348f4e068d0bbe5f2360f4eb45b64916151f6",
+      "eval_seconds": 29.070215013984125,
+      "output_sha256": "b930a2292fb7ac62af44c6af525f52ff00d7c9ed795123c7b7a5fe2a1f9c68ac"
+    }
+  },
+  "sft": {
+    "bf16": {
+      "steps": 120,
+      "examples": 960,
+      "unique": 320,
+      "epochs": 3,
+      "lr": 0.0001,
+      "rank": 8,
+      "alpha": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "batch_size": 8,
+      "optimizer": "AdamW",
+      "trainable_parameters": 540672,
+      "peak_training_mib": 4930.138,
+      "training_seconds": 23.418507184998816
+    },
+    "nf4": {
+      "steps": 120,
+      "examples": 960,
+      "unique": 320,
+      "epochs": 3,
+      "lr": 0.0001,
+      "rank": 8,
+      "alpha": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "batch_size": 8,
+      "optimizer": "AdamW",
+      "trainable_parameters": 540672,
+      "peak_training_mib": 4417.984,
+      "training_seconds": 29.988078028000018
+    }
+  },
+  "chosen_dpo": {
+    "beta": 0.1,
+    "lr": 1e-05,
+    "steps_per_arm": 32,
+    "examples_per_arm": 256,
+    "effective_batch": 8,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "reference": "frozen initial NF4 SFT adapter; precomputed log probabilities",
+    "dpo": "sigmoid, sum of completion log probabilities including EOS",
+    "chosen": "mean of per-answer token losses",
+    "total_elapsed_s": 49.15
+  },
+  "grpo": {
+    "beta": 0.02,
+    "lr": 5e-06,
+    "seed": 42,
+    "group_size": 4,
+    "prompts_per_step": 8,
+    "microbatch": 8,
+    "num_iterations": 1,
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "std": "population + 1e-4",
+    "objective": "per-completion mean, on-policy GRPO with frozen SFT KL",
+    "rewards": {
+      "exact": 1.0,
+      "false_auto": -1.0,
+      "invalid": -0.5,
+      "other": 0.0
+    },
+    "total_elapsed_s": 48.13,
+    "updates": 32,
+    "active_groups": 90,
+    "groups": 256,
+    "samples": 1024
+  }
+}
